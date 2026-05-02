@@ -1,0 +1,32 @@
+# Dependencies
+node_modules
+.bun
+
+# Build output
+dist
+dist-ssr
+
+# Version control
+.git
+.gitignore
+
+# CI/CD
+.github
+
+# Editor & OS
+.vscode
+.idea
+.DS_Store
+*.sw?
+
+# Logs
+*.log
+
+# Private data
+*.csv
+!public/sample_transactions.csv
+
+# Docker (prevent recursive context)
+Dockerfile
+docker-compose.yml
+.dockerignore

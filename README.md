@@ -2,6 +2,7 @@
 
 [![CI](https://github.com/Linaqruf/jago-community-dashboard/actions/workflows/ci.yml/badge.svg)](https://github.com/Linaqruf/jago-community-dashboard/actions/workflows/ci.yml)
 [![Deploy](https://github.com/Linaqruf/jago-community-dashboard/actions/workflows/deploy.yml/badge.svg)](https://github.com/Linaqruf/jago-community-dashboard/actions/workflows/deploy.yml)
+[![Docker](https://github.com/muhdzakiy24/jago-community-dashboard/actions/workflows/docker.yml/badge.svg)](https://github.com/muhdzakiy24/jago-community-dashboard/actions/workflows/docker.yml)
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://opensource.org/licenses/Apache-2.0)
 [![Author](https://img.shields.io/badge/Author-Linaqruf-blue.svg)](https://github.com/Linaqruf)
 
@@ -78,6 +79,50 @@ bun run preview # or: npm run preview
 
 ---
 
+## Docker
+
+### Quick Start
+
+```bash
+# Pull from GitHub Container Registry
+docker pull ghcr.io/muhdzakiy24/jago-community-dashboard:latest
+
+# Run the container
+docker run -d -p 8080:80 ghcr.io/muhdzakiy24/jago-community-dashboard:latest
+
+# Open http://localhost:8080
+```
+
+### Build Locally
+
+```bash
+# Build the Docker image
+docker build -t jago-community-dashboard .
+
+# Run the container
+docker run -d -p 8080:80 jago-community-dashboard
+```
+
+### Docker Compose
+
+```bash
+# Build and run with Docker Compose
+docker compose up -d
+
+# Stop the container
+docker compose down
+```
+
+### Custom Base Path
+
+If you need to serve the app under a subpath (e.g., behind a reverse proxy at `/dashboard/`):
+
+```bash
+docker build --build-arg VITE_BASE_PATH=/dashboard/ -t jago-community-dashboard .
+```
+
+---
+
 ## Usage
 
 1. Open the dashboard in your browser
@@ -107,6 +152,7 @@ bun run preview # or: npm run preview
 - **PDF.js** - PDF parsing (Jago transaction history)
 - **jsPDF** - PDF report export
 - **Bun** - Package manager & runtime
+- **Docker** - Containerization (Nginx Alpine)
 
 ---
 
@@ -150,15 +196,33 @@ All data stays in your browser. No data is sent to any server.
 
 ## Deployment
 
-This project is configured to deploy automatically to GitHub Pages on every push to `main`.
+### GitHub Pages
 
-### Manual Deployment
+This project is configured to deploy automatically to GitHub Pages on every push to `main`.
 
 1. Go to repository Settings → Pages
 2. Set Source to "GitHub Actions"
 3. Push to `main` branch
 
 Live at: https://linaqruf.github.io/jago-community-dashboard
+
+### Docker (Self-hosted)
+
+Deploy with Docker on any server:
+
+```bash
+# Pull and run the latest image
+docker pull ghcr.io/muhdzakiy24/jago-community-dashboard:latest
+docker run -d -p 80:80 --name jago-dashboard ghcr.io/muhdzakiy24/jago-community-dashboard:latest
+```
+
+Or use Docker Compose:
+
+```bash
+docker compose up -d
+```
+
+The Docker image is automatically built and pushed to GHCR on every push to `main` and on version tags (`v*.*.*`).
 
 ---
 
@@ -177,4 +241,3 @@ Contributions are welcome! Please open an issue or PR.
 ## License
 
 Apache License 2.0 - see [LICENSE](LICENSE) file for details.
-

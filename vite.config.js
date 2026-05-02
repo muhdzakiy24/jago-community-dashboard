@@ -4,6 +4,6 @@ import tailwindcss from '@tailwindcss/vite'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: '/jago-community-dashboard/',
+  base: process.env.VITE_BASE_PATH || '/jago-community-dashboard/',
 })
 

@@ -35,3 +35,6 @@ public/jago_transactions.csv
 public/*.csv
 *.csv
 !public/sample_transactions.csv
+
+# Docker
+docker-compose.override.yml
